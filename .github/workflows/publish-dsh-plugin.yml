@@ -1,0 +1,126 @@
+name: publish-dsh-plugin
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version to run checks and npm publish
+        type: string
+        default: '24'
+      package-manager:
+        description: Package manager used to install dependencies (pnpm or npm)
+        type: string
+        default: pnpm
+      check-command:
+        description: Verification command run before publishing
+        type: string
+        default: npm run check
+      create-release:
+        description: Create a GitHub Release with packed .tgz asset on v* tags
+        type: boolean
+        default: true
+    secrets:
+      NPM_TOKEN:
+        description: Optional short-lived Granular Automation Token for first-time publish before npm OIDC Trusted Publishing is bound
+        required: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: publish-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        if: ${{ inputs.package-manager == 'pnpm' }}
+        with:
+          version: '11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies (pnpm)
+        if: ${{ inputs.package-manager == 'pnpm' }}
+        run: pnpm install --frozen-lockfile
+        env:
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+          NPM_CONFIG_REPLACE_REGISTRY_HOST: always
+
+      - name: Install dependencies (npm)
+        if: ${{ inputs.package-manager == 'npm' }}
+        run: npm ci
+        env:
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+          NPM_CONFIG_REPLACE_REGISTRY_HOST: always
+
+      - name: Verify package
+        run: ${{ inputs.check-command }}
+
+      - name: Verify manifest scope and tag version
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            if (pkg.private === true) {
+              console.error("::error::package.json has private: true");
+              process.exit(1);
+            }
+            if (typeof pkg.name !== "string" || !pkg.name.startsWith("@miorin/")) {
+              console.error("::error::package.json name must be scoped under @miorin/");
+              process.exit(1);
+            }
+            const ref = process.env.GITHUB_REF_NAME || "";
+            if (process.env.GITHUB_REF_TYPE === "tag" && ref.startsWith("v")) {
+              const expected = "v" + pkg.version;
+              if (ref !== expected) {
+                console.error(`::error::tag ${ref} does not match package.json ${expected}`);
+                process.exit(1);
+              }
+            }
+          '
+
+      - name: Publish to npm
+        env:
+          NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "${name}@${version}" version >/dev/null 2>&1; then
+            echo "${name}@${version} already exists on npm; skipping publish"
+            exit 0
+          fi
+          if [ -n "$NPM_TOKEN_SECRET" ]; then
+            export NODE_AUTH_TOKEN="$NPM_TOKEN_SECRET"
+          fi
+          flags=(--provenance --access public)
+          if [[ "$GITHUB_REF_NAME" == v*-* ]]; then
+            flags+=(--tag next)
+          fi
+          npm publish "${flags[@]}"
+
+      - name: Create GitHub Release and attach tarball
+        if: ${{ inputs.create-release && startsWith(github.ref, 'refs/tags/v') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            flags=(--verify-tag --generate-notes)
+            if [[ "$GITHUB_REF_NAME" == v*-* ]]; then
+              flags+=(--prerelease)
+            fi
+            gh release create "$GITHUB_REF_NAME" "${flags[@]}"
+          fi
+          mkdir -p dist
+          npm pack --pack-destination dist
+          gh release upload "$GITHUB_REF_NAME" dist/*.tgz --clobber
