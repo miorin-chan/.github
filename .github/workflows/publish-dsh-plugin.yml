@@ -19,6 +19,10 @@ on:
         description: Create a GitHub Release with packed .tgz asset on v* tags
         type: boolean
         default: true
+      dist-tag:
+        description: Optional npm dist-tag override (e.g. dsh-0.2.3) passed to npm publish --tag
+        type: string
+        default: ''
     secrets:
       NPM_TOKEN:
         description: Optional short-lived Granular Automation Token for first-time publish before npm OIDC Trusted Publishing is bound
@@ -93,18 +97,60 @@ jobs:
       - name: Publish to npm
         env:
           NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}
+          INPUT_DIST_TAG: ${{ inputs.dist-tag }}
         run: |
           name="$(node -p "require('./package.json').name")"
           version="$(node -p "require('./package.json').version")"
           if npm view "${name}@${version}" version >/dev/null 2>&1; then
             echo "${name}@${version} already exists on npm; skipping publish"
+            if [ -n "$INPUT_DIST_TAG" ] && [ "$INPUT_DIST_TAG" != "latest" ]; then
+              if [ -n "$NPM_TOKEN_SECRET" ]; then
+                export NODE_AUTH_TOKEN="$NPM_TOKEN_SECRET"
+              elif [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+                NODE_AUTH_TOKEN="$(node -e '
+                  (async () => {
+                    const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+                    url.searchParams.set("audience", "npm:registry.npmjs.org");
+                    const idRes = await fetch(url, {
+                      headers: {
+                        Accept: "application/json",
+                        Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,
+                      },
+                    });
+                    if (!idRes.ok) process.exit(1);
+                    const { value: idToken } = await idRes.json();
+                    if (!idToken) process.exit(1);
+                    const pkg = JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).name;
+                    const escaped = encodeURIComponent(pkg).replace(/^%40/, "@").replace(/%2F/g, "%2f");
+                    const exRes = await fetch(`https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${escaped}`, {
+                      method: "POST",
+                      headers: { Authorization: `Bearer ${idToken}` },
+                    });
+                    if (!exRes.ok) process.exit(1);
+                    const { token } = await exRes.json();
+                    if (!token) process.exit(1);
+                    process.stdout.write(token);
+                  })().catch(() => process.exit(1));
+                ' 2>/dev/null || true)"
+                if [ -n "$NODE_AUTH_TOKEN" ]; then
+                  export NODE_AUTH_TOKEN
+                fi
+              fi
+              if [ -n "${NODE_AUTH_TOKEN:-}" ]; then
+                npm dist-tag add "${name}@${version}" "$INPUT_DIST_TAG" || echo "::warning::OIDC token did not permit dist-tag add; skipping"
+              else
+                echo "::warning::No npm auth token available for dist-tag add; skipping"
+              fi
+            fi
             exit 0
           fi
           if [ -n "$NPM_TOKEN_SECRET" ]; then
             export NODE_AUTH_TOKEN="$NPM_TOKEN_SECRET"
           fi
           flags=(--provenance --access public)
-          if [[ "$GITHUB_REF_NAME" == v*-* ]]; then
+          if [ -n "$INPUT_DIST_TAG" ]; then
+            flags+=(--tag "$INPUT_DIST_TAG")
+          elif [[ "$GITHUB_REF_NAME" == v*-* ]]; then
             flags+=(--tag next)
           fi
           npm publish "${flags[@]}"
