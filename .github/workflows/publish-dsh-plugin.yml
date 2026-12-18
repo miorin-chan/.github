@@ -23,10 +23,6 @@ on:
         description: Optional npm dist-tag override (e.g. dsh-0.2.3) passed to npm publish --tag
         type: string
         default: ''
-    secrets:
-      NPM_TOKEN:
-        description: Optional short-lived Granular Automation Token for first-time publish before npm OIDC Trusted Publishing is bound
-        required: false
 
 permissions:
   contents: write
@@ -40,19 +36,19 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: ${{ inputs.package-manager == 'pnpm' }}
         with:
           version: '11'
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node-version }}
-          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
       - name: Install dependencies (pnpm)
         if: ${{ inputs.package-manager == 'pnpm' }}
@@ -96,7 +92,6 @@ jobs:
 
       - name: Publish to npm
         env:
-          NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}
           INPUT_DIST_TAG: ${{ inputs.dist-tag }}
         run: |
           name="$(node -p "require('./package.json').name")"
@@ -104,10 +99,9 @@ jobs:
           if npm view "${name}@${version}" version >/dev/null 2>&1; then
             echo "${name}@${version} already exists on npm; skipping publish"
             if [ -n "$INPUT_DIST_TAG" ] && [ "$INPUT_DIST_TAG" != "latest" ]; then
-              if [ -n "$NPM_TOKEN_SECRET" ]; then
-                export NODE_AUTH_TOKEN="$NPM_TOKEN_SECRET"
-              elif [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
-                NODE_AUTH_TOKEN="$(node -e '
+              oidc_token=""
+              if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+                oidc_token="$(node -e '
                   (async () => {
                     const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
                     url.searchParams.set("audience", "npm:registry.npmjs.org");
@@ -132,20 +126,17 @@ jobs:
                     process.stdout.write(token);
                   })().catch(() => process.exit(1));
                 ' 2>/dev/null || true)"
-                if [ -n "$NODE_AUTH_TOKEN" ]; then
-                  export NODE_AUTH_TOKEN
-                fi
               fi
-              if [ -n "${NODE_AUTH_TOKEN:-}" ]; then
-                npm dist-tag add "${name}@${version}" "$INPUT_DIST_TAG" || echo "::warning::OIDC token did not permit dist-tag add; skipping"
+              if [ -n "$oidc_token" ]; then
+                npmrc="$(mktemp)"
+                trap 'rm -f "$npmrc"' EXIT
+                printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$npmrc"
+                NODE_AUTH_TOKEN="$oidc_token" NPM_CONFIG_USERCONFIG="$npmrc" npm dist-tag add "${name}@${version}" "$INPUT_DIST_TAG" || echo "::warning::OIDC token did not permit dist-tag add; skipping"
               else
                 echo "::warning::No npm auth token available for dist-tag add; skipping"
               fi
             fi
             exit 0
-          fi
-          if [ -n "$NPM_TOKEN_SECRET" ]; then
-            export NODE_AUTH_TOKEN="$NPM_TOKEN_SECRET"
           fi
           flags=(--provenance --access public)
           if [ -n "$INPUT_DIST_TAG" ]; then
