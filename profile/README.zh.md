@@ -7,7 +7,7 @@
 面向 **DeepSeek Harness (DSH)** 的模块化体验改良计划。
 九个 Atlas 聚合包把版本工作台、空间共读画布、工作区便笺、跨会话中控台、本地语音输入与许多日常细节收在一起。
 只需装一个管理入口，按需开启想要的功能；每项都能独立调节，随时停用，且不改动宿主本体。
-所有插件跟随 DSH 深浅主题与界面语言；每份文档里的截图都与正文语言一致。
+所有插件跟随 DSH 深浅主题与界面语言；每份文档里的截图都随页面主题切换，并与正文语言一致。
 
 ## 10 秒上手
 
@@ -18,7 +18,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-dark.png">
-  <img alt="模块模块化改良计划总控页面，展示全部九个主题包并展开工作区模块化改良计划" src="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-light.png">
+  <img width="798" alt="模块模块化改良计划总控页面，展示全部九个主题包并展开工作区模块化改良计划" src="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-light.png">
 </picture>
 
 > 每个子插件也可以按 `@miorin/dsh-*` 单独安装。
@@ -36,7 +36,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-dark.png">
-  <img alt="版本工作台展示 Git 提交拓扑图与行内差异" src="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-light.png">
+  <img width="800" alt="版本工作台展示 Git 提交拓扑图与行内差异" src="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-light.png">
 </picture>
 
 ### 在共享空间画布上与模型共读
@@ -48,7 +48,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-resonance/main/docs/assets/screenshots/main-dark.png">
-  <img alt="共鸣画布中选中的两张批注卡片与呼唤模型操作" src="https://raw.githubusercontent.com/miorin-chan/dsh-resonance/main/docs/assets/screenshots/main-light.png">
+  <img width="754" alt="共鸣画布中选中的两张批注卡片与呼唤模型操作" src="https://raw.githubusercontent.com/miorin-chan/dsh-resonance/main/docs/assets/screenshots/main-light.png">
 </picture>
 
 ### 在对话旁随手记下想法
@@ -58,7 +58,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-dark.png">
-  <img alt="边记部面板展开待续与归档便笺" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-light.png">
+  <img width="330" alt="边记部面板展开待续与归档便笺" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-light.png">
 </picture>
 
 ### 所有等待处理的请求收在一处
@@ -66,14 +66,17 @@
 **中控台**把各会话的审批、提问、计划审阅、服务启动提案与后台任务收束到侧栏底部的一个平铺列表；
 待审批与待回答都可以在当前页面原地处理（收录于 **列表**，配合待审批与待回答成员使用）。
 
-![侧栏中控台平铺显示待审批、待回答、服务提案与后台任务](https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-light.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-dark.png">
+  <img width="226" alt="侧栏中控台平铺显示待审批、待回答、服务提案与后台任务" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-light.png">
+</picture>
 
 可选伴生插件 **浮鲸传信** 把这些等待请求化作水面探头的大肥鱼：悬停查看摘要气泡，轻点原地展开原生审阅面板，
 处理完毕后伴随水花潜返水面之下。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-dark.png">
-  <img alt="大肥鱼破水探头，悬停气泡显示待处理请求摘要" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-light.png">
+  <img width="198" alt="大肥鱼破水探头，悬停气泡显示待处理请求摘要" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-light.png">
 </picture>
 
 ### 本地语音输入与口述整理
@@ -90,47 +93,45 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-dark.png">
-  <img width="300" alt="左侧栏工作区文件面板显示本轮只读与修改过的文件" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-light.png">
+  <img width="224" alt="左侧栏工作区文件面板显示本轮只读与修改过的文件" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-light.png">
 </picture>
 
 ### 保持节奏的日常细节
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>下一步建议</strong><br>
-      每轮回复后给出两三条具体后续操作；点击只填入输入框草稿，绝不擅自发送
-      （<a href="https://github.com/miorin-chan/dsh-next-actions"><code>dsh-next-actions</code></a>，收录于 <strong>会话</strong>）。<br><br>
-      <img alt="对话回复下方的下一步建议按钮" src="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-zh.svg">
-    </td>
-    <td width="50%" valign="top">
-      <strong>私人结语</strong><br>
-      回合结束后按住 <code>⌘</code> / <code>Ctrl</code>，发送键变成休止符 <code>𝄽</code>，
-      把想法存成对话末尾的私人结语，不再触发一轮模型调用
-      （<a href="https://github.com/miorin-chan/dsh-session-caesura"><code>dsh-session-caesura</code></a>，收录于 <strong>会话</strong>）。<br><br>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-dark.png">
-        <img alt="对话末尾已保存的结语笔记卡片与常驻休止符按钮" src="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-light.png">
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>模型预设</strong><br>
-      把提供方、模型与思考等级一起存成预设，在模型菜单里一键切换，或拖动三档预设滑块
-      （<a href="https://github.com/miorin-chan/dsh-model-presets"><code>dsh-model-presets</code></a>，收录于 <strong>会话</strong>）。<br><br>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-dark.png">
-        <img alt="模型菜单中的三档预设滑块" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-light.png">
-      </picture>
-    </td>
-    <td width="50%" valign="top">
-      <strong>消息翻译、对话回退、标题历史与更多</strong><br>
-      就地翻译消息、把消息连同附件放回输入框、恢复曾用会话标题、空闲时切换 Agent 预设、
-      为不同事件选择提示音、引用较早会话，以及下方主题包里的整组会话工具。
-    </td>
-  </tr>
-</table>
+**下一步建议**
+
+每轮回复后给出两三条具体后续操作；点击只填入输入框草稿，绝不擅自发送
+（[`dsh-next-actions`](https://github.com/miorin-chan/dsh-next-actions)，收录于 **会话**）。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-zh-dark.svg">
+  <img width="720" alt="对话回复下方的下一步建议按钮" src="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-zh.svg">
+</picture>
+
+**私人结语**
+
+回合结束后按住 `⌘` / `Ctrl`，发送键变成休止符 `𝄽`，把想法存成对话末尾的私人结语，不再触发一轮模型调用
+（[`dsh-session-caesura`](https://github.com/miorin-chan/dsh-session-caesura)，收录于 **会话**）。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-dark.png">
+  <img width="630" alt="对话末尾已保存的结语笔记卡片与常驻休止符按钮" src="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-light.png">
+</picture>
+
+**模型预设**
+
+把提供方、模型与思考等级一起存成预设，在模型菜单里一键切换，或拖动三档预设滑块
+（[`dsh-model-presets`](https://github.com/miorin-chan/dsh-model-presets)，收录于 **会话**）。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-dark.png">
+  <img width="234" alt="模型菜单中的三档预设滑块" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-light.png">
+</picture>
+
+**消息翻译、对话回退、标题历史与更多**
+
+就地翻译消息、把消息连同附件放回输入框、恢复曾用会话标题、空闲时切换 Agent 预设、
+为不同事件选择提示音、引用较早会话，以及下方主题包里的整组会话工具。
 
 ## 全部九个模块化改良计划（Atlas）
 
