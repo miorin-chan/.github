@@ -4,21 +4,23 @@
 
 [简体中文](https://github.com/miorin-chan/.github/blob/main/profile/README.zh.md)
 
-Thoughtful, modular upgrades for **DeepSeek Harness (DSH)**—from guided next steps,
-private closing notes, and a workspace file tree that tracks what the agent read or edited this turn,
-to a calmer visual skin and built-in version control.
-Install once, turn on only the features you want, and switch anything off cleanly at any time.
+Modular, incremental upgrades for **DeepSeek Harness (DSH)**.
+Nine Atlas bundles collect plugins that add a version workbench, a spatial co-reading canvas,
+workspace notes, a cross-session activity hub, local voice input, and many smaller details.
+Install one manager package, turn on only what you want, and switch any feature off without
+modifying DSH itself. Every plugin follows DSH light/dark themes and interface languages;
+the screenshots in each document match the document's language.
 
-## Get Started in 10 Seconds
+## Get Started
 
-Requires **DeepSeek Harness `0.2.2-rc.5` or newer** (Desktop or Web).
+Requires **DeepSeek Harness `0.3.0-rc.4` or newer** (`<0.3.1-0`; Desktop or Web).
 
 1. Open **Plugins → Add plugin** in DeepSeek Harness and enter `@miorin/dsh-atlas-atlas`.
 2. Open **Plugins → Atlas Modular Improvement Plan** to enable any bundle and fine-tune individual features inline.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-dark.png">
-  <img alt="Atlas Modular Improvement Plan showing seven modular bundles with inline member switches" src="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-en-dark.png">
+  <img alt="Atlas Modular Improvement Plan showing all nine bundles with Workspace Modular Improvement Plan expanded" src="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-en-light.png">
 </picture>
 
 > Every feature can also be installed standalone under `@miorin/dsh-*`.
@@ -27,118 +29,148 @@ Requires **DeepSeek Harness `0.2.2-rc.5` or newer** (Desktop or Web).
 
 ## Highlights
 
-*Most screenshots below show the Chinese DSH interface; plugins follow DSH light/dark themes and UI languages automatically.*
+### A Version Workbench for Git and Jujutsu
 
-### Keep Momentum With Suggested Next Steps
-
-After a reply finishes, see a short status line and two
-or three concrete follow-ups—with recommended actions highlighted and risky steps clearly flagged.
-Clicking a button fills your input draft
-and **never auto-sends** ([`dsh-next-actions`](https://github.com/miorin-chan/dsh-next-actions), part of **Session**).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/card-preview-dark.png">
-  <img alt="Suggested next action buttons below an assistant reply" src="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/card-preview-light.png">
-</picture>
-
-### Close a Thought Privately With Caesura
-
-Sometimes a turn is done, and you want to jot down your takeaway or next checkpoint
-without triggering another model call.
-Hold `⌘` (or `Ctrl`) after a turn to switch the send button into a musical rest (`𝄽`),
-save a private closing note locally at the end of the thread, append to it anytime,
-or turn it into a real message later ([`dsh-session-caesura`](https://github.com/miorin-chan/dsh-session-caesura),
-part of **Session**).
+Read working changes, syntax-highlighted diffs, and commit history with a lane graph in one
+three-column workbench: repositories and worktrees on the left, history in the middle, and the
+selected step's diffs and files on the right. It runs in DSH's right sidebar and as a full-width
+workspace tab, and supports both **Git** and **Jujutsu**.
+The panel is the embeddable [`@miorin/repo-atelier`](https://github.com/miorin-chan/repo-atelier)
+package hosted by [`dsh-repo-atelier`](https://github.com/miorin-chan/dsh-repo-atelier) (part of **Continuity**).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-dark.png">
-  <img alt="Saved private closing note card at turn end with Copy, Rewind, and Send actions and the persistent musical rest button in the composer" src="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-en-dark.png">
+  <img alt="Repo Atelier showing a Git commit graph and inline diff" src="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-en-light.png">
 </picture>
+
+### Co-Read Papers on a Shared Canvas
+
+Select annotations and ask the model to respond right on the canvas. PDFs, Markdown, text, and
+images live on a workspace-shared spatial canvas with linked, immutable annotation cards.
+The canvas engine is the isomorphic [`@miorin/resonance`](https://github.com/miorin-chan/resonance)
+package used by [`dsh-resonance`](https://github.com/miorin-chan/dsh-resonance) (opt-in in **Continuity**).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-resonance/main/docs/assets/screenshots/main-en-dark.png">
+  <img alt="Resonance canvas with two selected annotation cards and Summon model" src="https://raw.githubusercontent.com/miorin-chan/dsh-resonance/main/docs/assets/screenshots/main-en-light.png">
+</picture>
+
+### Write Notes Beside the Agent
+
+Keep a lightweight workspace notepad beside the conversation. Jot down open questions while the
+agent works, attach files, switch between workspace and global views, or insert a note into the
+current chat draft and archive it ([`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note),
+part of **Continuity**).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-dark.png">
+  <img alt="Sideby Note panel with open and archived notes" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-light.png">
+</picture>
+
+### Every Waiting Request in One Place
+
+**Activity hub** collects approvals, questions, plan reviews, service launch proposals, and
+background jobs from every session into one flat sidebar section. Review approvals in place and
+answer questions without leaving the page (part of **List**, with its approval and question inbox plugins).
+
+![Activity hub listing pending approvals, a question, a service proposal, and a running job](https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-en-light.png)
+
+Its optional companion **Whale post** turns those waiting requests into breaching whales on a calm
+waterline. Hover to peek at a summary, click to open the same native review panel in place, and
+watch it dive after the request is handled.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-en-dark.png">
+  <img alt="Whale girl breaching with a peek bubble summarizing a pending request" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-en-light.png">
+</picture>
+
+### Local Voice Input and Dictation Refinement
+
+Transcribe with **Qwen3-ASR** locally on the DSH host through the native microphone button:
+MLX on Apple Silicon Macs and sherpa-onnx on CPU elsewhere, with no recording upload.
+**Dictation refine** cleans up dictated drafts with an editable glossary, rule-based cleanup, and
+optional Qwen refinement (part of **Voice**, with Qwen input opt-in).
 
 ### See Which Files the Agent Touched This Turn
 
-Browse your session's working directory directly below the sidebar session list
-and open any file in DSH's built-in preview.
+Browse the current turn's files below the session list and open any file in DSH's built-in preview.
 Click the workspace header to cycle **current-turn files → all workspace files → collapsed**:
-a hollow dot marks files read during the current turn,
-a filled dot marks files edited, and the search button filters paths
-on the fly ([`dsh-preview-file-navigation`](https://github.com/miorin-chan/dsh-preview-file-navigation),
+hollow dots mark files read this turn, filled dots mark edited files, and search filters paths on
+the fly ([`dsh-preview-file-navigation`](https://github.com/miorin-chan/dsh-preview-file-navigation),
 part of **Workspace**).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-dark.png">
-  <img width="280" alt="Workspace files panel showing current-turn read (hollow dot) and edited (filled dot) files in the left sidebar" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-dark.png">
+  <img width="300" alt="Workspace files panel showing files read and edited during the current turn" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-light.png">
 </picture>
 
-### A Calmer Look for Long Sessions
-
-Switch to warm parchment light surfaces or charcoal dark surfaces with refined typography
-and softened radii—without altering layout, shortcuts, or focus behavior.
-Toggle it anytime in **Settings → General** ([`dsh-claudelike-ui`](https://github.com/miorin-chan/dsh-claudelike-ui),
-part of **Visual**).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-claudelike-ui/main/docs/images/preview-dark.png">
-  <img alt="DeepSeek Harness styled with the Claude-like UI skin" src="https://raw.githubusercontent.com/miorin-chan/dsh-claudelike-ui/main/docs/images/preview-light.png">
-</picture>
-
-### Everyday Details Built for DeepSeek Harness
+### Small Details That Keep Momentum
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>DeepSeek Peak &amp; Off-Peak Timeline</strong><br>
-      Glance at the next 12 hours of DeepSeek peak, off-peak, and holiday pricing with a live
-      countdown above the sidebar footer
-      (<a href="https://github.com/miorin-chan/dsh-peak-pricing-sidebar"><code>dsh-peak-pricing-sidebar</code></a>).<br><br>
+      <strong>Suggested next actions</strong><br>
+      After a reply, get two or three concrete follow-ups. Clicking one fills the input draft and
+      never sends (<a href="https://github.com/miorin-chan/dsh-next-actions"><code>dsh-next-actions</code></a>, part of <strong>Session</strong>).<br><br>
+      <img alt="Suggested next action buttons below an assistant reply" src="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-en.svg">
+    </td>
+    <td width="50%" valign="top">
+      <strong>Private closing notes</strong><br>
+      Hold <code>⌘</code> / <code>Ctrl</code> after a turn to save a private note at the end of the
+      thread with the rest symbol <code>𝄽</code>, without triggering another model call
+      (<a href="https://github.com/miorin-chan/dsh-session-caesura"><code>dsh-session-caesura</code></a>, part of <strong>Session</strong>).<br><br>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-peak-pricing-sidebar/main/docs/assets/screenshots/main-dark.png">
-        <img alt="12-hour DeepSeek peak and off-peak pricing bar with countdown" src="https://raw.githubusercontent.com/miorin-chan/dsh-peak-pricing-sidebar/main/docs/assets/screenshots/main-light.png">
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-en-dark.png">
+        <img alt="Saved closing note card at turn end with the persistent rest button" src="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-en-light.png">
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Model presets</strong><br>
+      Save a model, provider, and reasoning effort together, then switch between presets in one click
+      or drag a preset slider in the model menu
+      (<a href="https://github.com/miorin-chan/dsh-model-presets"><code>dsh-model-presets</code></a>, part of <strong>Session</strong>).<br><br>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-dark.png">
+        <img alt="Model menu showing a three-step preset slider" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-light.png">
       </picture>
     </td>
     <td width="50%" valign="top">
-      <strong>One-Click Message Translation</strong><br>
-      Translate any message in place right below the bubble without copying text out of your
-      session
-      (<a href="https://github.com/miorin-chan/dsh-message-translate"><code>dsh-message-translate</code></a>).<br><br>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-message-translate/main/docs/assets/screenshots/main-dark.png">
-        <img alt="Inline translation displayed under a chat message" src="https://raw.githubusercontent.com/miorin-chan/dsh-message-translate/main/docs/assets/screenshots/main-light.png">
-      </picture>
+      <strong>Message translation, rewind, history, and more</strong><br>
+      Translate messages in place, rewind a message into the composer, restore earlier session titles,
+      switch Agent presets while idle, choose per-event sounds, mention earlier sessions, and translate
+      the whole session from the bundles below.
     </td>
   </tr>
 </table>
 
-### Built-In Git & Jujutsu Version Control
+## All Nine Atlas Bundles
 
-When you do want repository context beside the chat, inspect working changes, inline diffs,
-commit history with a lane graph, worktrees, branches, stashes, and one-click upstream sync for both **Git**
-and **Jujutsu** in the right sidebar ([`dsh-vcs-panel`](https://github.com/miorin-chan/dsh-vcs-panel),
-part of **Continuity**).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-vcs-panel/main/docs/assets/screenshots/main-dark.png">
-  <img alt="Git commit graph and inline diff inside the DeepSeek Harness right sidebar" src="https://raw.githubusercontent.com/miorin-chan/dsh-vcs-panel/main/docs/assets/screenshots/main-light.png">
-</picture>
-
-## Explore All Seven Atlas Bundles
-
-Every bundle groups related improvements into a single Plugins card while keeping an independent toggle
-for each feature:
+Each bundle appears as one card in Plugins while every member keeps its own switch and works
+standalone:
 
 | Atlas | What it improves | Package |
 | --- | --- | --- |
-| [**Workspace**](https://github.com/miorin-chan/dsh-atlas-workspace) | Workspace file tree with current-turn read/edit markers and path search, session & workspace switcher, title badges, and per-workspace default Agent presets. | `@miorin/dsh-atlas-workspace` |
-| [**Session**](https://github.com/miorin-chan/dsh-atlas-session) | Next actions, private closing notes ([`dsh-session-caesura`](https://github.com/miorin-chan/dsh-session-caesura)), conversation rewind, inline translation, idle preset switching, macOS notification sounds, title history, queued-send indicator, and auto-pin. | `@miorin/dsh-atlas-session` |
-| [**List**](https://github.com/miorin-chan/dsh-atlas-list) | Three-state sidebar list toggle, unsent draft markers, watched sessions pinned to the top, cross-session background jobs, and session status counts when the sidebar is collapsed. | `@miorin/dsh-atlas-list` |
-| [**Continuity**](https://github.com/miorin-chan/dsh-atlas-continuity) | Git & Jujutsu version control in the right sidebar ([`dsh-vcs-panel`](https://github.com/miorin-chan/dsh-vcs-panel)) and workspace notes beside the conversation ([`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note)). | `@miorin/dsh-atlas-continuity` |
-| [**Visual**](https://github.com/miorin-chan/dsh-atlas-visual) | Claude-like UI skin, customizable sidebar brand and signed-in card, fullscreen/wide right sidebar, optional collapsed startup, and DeepSeek peak pricing hours. | `@miorin/dsh-atlas-visual` |
-| [**Plugin**](https://github.com/miorin-chan/dsh-atlas-plugin) | Quick keyboard toggle for the Plugins panel, reload local plugins from source, and draft a defensive code security audit before updating a plugin. | `@miorin/dsh-atlas-plugin` |
-| [**Mobile**](https://github.com/miorin-chan/dsh-atlas-mobile) | Left-edge swipe back and iOS Home Screen top-bar clearance for the phone Web UI. | `@miorin/dsh-atlas-mobile` |
+| [**Workspace**](https://github.com/miorin-chan/dsh-atlas-workspace) | Workspace and session switcher, current-turn workspace files with preview and search, title button, title badges, per-workspace default presets, and staying in the workspace after archiving. | `@miorin/dsh-atlas-workspace` |
+| [**Session**](https://github.com/miorin-chan/dsh-atlas-session) | Next actions, private closing notes, Agent and model presets, event sounds, title history, rewind, session references, translation, queue indicator, and auto-pin. | `@miorin/dsh-atlas-session` |
+| [**List**](https://github.com/miorin-chan/dsh-atlas-list) | Sidebar list views, drafts, workspace labels, watched sessions, Activity hub, approval and question inboxes, background jobs, collapsed-sidebar status, and optional Whale post. | `@miorin/dsh-atlas-list` |
+| [**Continuity**](https://github.com/miorin-chan/dsh-atlas-continuity) | Repo Atelier version workbench, Sideby Note, and optional Resonance mode. | `@miorin/dsh-atlas-continuity` |
+| [**Visual**](https://github.com/miorin-chan/dsh-atlas-visual) | Claude-like UI skin, sidebar brand and account card tweaks, wider sidebar layouts, shortcut swapping, DeepSeek peak/off-peak clock, and a quieter context menu. | `@miorin/dsh-atlas-visual` |
+| [**Plugin**](https://github.com/miorin-chan/dsh-atlas-plugin) | Plugins shortcut and default tab, tab order, plugin and member search, local plugin reload, and security review drafts for plugin updates. | `@miorin/dsh-atlas-plugin` |
+| [**Mobile**](https://github.com/miorin-chan/dsh-atlas-mobile) | Left-edge swipe back, iOS Home Screen top clearance, and tapping the composer to focus in sessions. | `@miorin/dsh-atlas-mobile` |
+| [**Runtime**](https://github.com/miorin-chan/dsh-atlas-runtime) | Opt-in external Service Hosts (herdr, WezTerm, tmux, pm2) and external ACP coding agents, including interactive multi-turn sessions. | `@miorin/dsh-atlas-runtime` |
+| [**Voice**](https://github.com/miorin-chan/dsh-atlas-voice) | Local Qwen3-ASR voice input (opt-in) and dictated draft refinement on one card. | `@miorin/dsh-atlas-voice` |
 
 ---
 
 **For plugin authors:** Building DSH plugins or aggregate bundles?
-We publish [`@miorin/dsh-aggregate`](https://github.com/miorin-chan/dsh-aggregate) (aggregate runtime
-and manifest generator) and [`@miorin/dsh-plugin-knobs-ui`](https://github.com/miorin-chan/dsh-plugin-knobs-ui)
-(shared React settings layout), all MIT-licensed on npm under `@miorin`.
+We also publish the MIT-licensed building blocks under `@miorin`:
+[`@miorin/dsh-aggregate`](https://github.com/miorin-chan/dsh-aggregate) (bundle runtime and manifest generator),
+[`@miorin/dsh-plugin-knobs-ui`](https://github.com/miorin-chan/dsh-plugin-knobs-ui) (fine-grained settings layout),
+`@miorin/dsh-interaction-ui` (anchored dialogs and composer disclosures),
+[`@miorin/dsh-voice-dictation`](https://github.com/miorin-chan/dsh-voice-dictation) (shared dictation),
+[`@miorin/dsh-sidebar-anchors`](https://github.com/miorin-chan/dsh-sidebar-anchors),
+[`@miorin/dsh-header-badge`](https://github.com/miorin-chan/dsh-header-badge),
+[`@miorin/repo-atelier`](https://github.com/miorin-chan/repo-atelier), and
+[`@miorin/resonance`](https://github.com/miorin-chan/resonance).
