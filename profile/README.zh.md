@@ -80,8 +80,8 @@
 ## 对话旁的侧栏组件与浮窗
 
 <table>
-  <tr>
-    <td width="48%" valign="middle">
+<tr>
+<td width="48%" valign="middle">
 
 **边记部** · [`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note)（**脉络**）
 
@@ -91,19 +91,19 @@
 - 在 **工作区** 与 **全局** 视图间切换，也可从左侧栏打开整页视图。
 - 需要时一键把便笺填入当前对话草稿并自动归档。
 
-    </td>
-    <td width="52%" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-dark.png">
-        <img width="288" alt="边记部面板展开待续与归档便笺" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-light.png">
-      </picture>
-    </td>
-  </tr>
+</td>
+<td width="52%" align="center" valign="middle">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-dark.png">
+<img width="288" alt="边记部面板展开待续与归档便笺" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-light.png">
+</picture>
+</td>
+</tr>
 </table>
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 **中控台**（**列表**）
 
@@ -111,14 +111,14 @@
 待审批与待回答都可以在当前页面原地处理。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-dark.png">
-    <img width="226" alt="侧栏中控台平铺显示待审批、待回答、服务提案与后台任务" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-dark.png">
+<img width="226" alt="侧栏中控台平铺显示待审批、待回答、服务提案与后台任务" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-light.png">
+</picture>
 </p>
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 **浮鲸传信**（**列表**，按需开启）
 
@@ -126,19 +126,19 @@
 处理完毕后伴随水花潜返水面之下。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-dark.png">
-    <img width="198" alt="大肥鱼破水探头，悬停气泡显示待处理请求摘要" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-dark.png">
+<img width="198" alt="大肥鱼破水探头，悬停气泡显示待处理请求摘要" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-light.png">
+</picture>
 </p>
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 **工作区文件** · [`dsh-preview-file-navigation`](https://github.com/miorin-chan/dsh-preview-file-navigation)（**工作区**）
 
@@ -146,49 +146,49 @@
 点击标题可在 **本轮文件 → 全部文件 → 收起** 间切换：空心圆标出只读，实心圆标出修改，支持实时搜索。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-dark.png">
-    <img width="224" alt="左侧栏工作区文件面板显示本轮只读与修改过的文件" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-dark.png">
+<img width="224" alt="左侧栏工作区文件面板显示本轮只读与修改过的文件" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-light.png">
+</picture>
 </p>
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 **模型预设** · [`dsh-model-presets`](https://github.com/miorin-chan/dsh-model-presets)（**会话**）
 
 把提供方、模型与思考等级一起存成预设，在模型菜单里一键切换，或直接拖动三档预设滑块。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-dark.png">
-    <img width="218" alt="模型菜单中的三档预设滑块" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-dark.png">
+<img width="218" alt="模型菜单中的三档预设滑块" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-light.png">
+</picture>
 </p>
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 **本地语音输入与口述整理**（**语音**）
 
 通过 DSH 原生麦克风按钮用 **Qwen3-ASR** 在主机本地转写（Apple Silicon Mac 走 MLX，其他平台走
 sherpa-onnx CPU，录音不上传云端），再用可编辑术语表、规则清理与可选的千问润色整理听写草稿。
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 **消息翻译、对话回退、标题历史与更多**（**会话** / **外观**）
 
 就地翻译消息、把消息连同附件放回输入框、恢复曾用会话标题、空闲时切换 Agent 预设、
 为不同事件选择提示音、引用较早会话，以及下方主题包里的整组侧栏与峰谷时钟体验。
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 ## 全部九个模块化改良计划（Atlas）

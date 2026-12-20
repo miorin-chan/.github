@@ -84,8 +84,8 @@ without triggering another model call
 ## Beside the Conversation
 
 <table>
-  <tr>
-    <td width="48%" valign="middle">
+<tr>
+<td width="48%" valign="middle">
 
 **Sideby Note** · [`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note) (*Continuity*)
 
@@ -95,19 +95,19 @@ Keep a lightweight workspace notepad beside the conversation while the agent wor
 - Switch between **Workspace** and **Global** views, or open the full-page view from the sidebar.
 - Insert any note into the current chat draft and archive it in one click.
 
-    </td>
-    <td width="52%" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-dark.png">
-        <img width="288" alt="Sideby Note panel with open and archived notes" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-light.png">
-      </picture>
-    </td>
-  </tr>
+</td>
+<td width="52%" align="center" valign="middle">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-dark.png">
+<img width="288" alt="Sideby Note panel with open and archived notes" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-light.png">
+</picture>
+</td>
+</tr>
 </table>
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 **Activity hub** (*List*)
 
@@ -115,14 +115,14 @@ Collects approvals, questions, plan reviews, service launch proposals, and backg
 every session into one flat sidebar section so you can review and answer in place.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-en-dark.png">
-    <img width="226" alt="Activity hub listing pending approvals, a question, a service proposal, and a running job" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-en-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-en-dark.png">
+<img width="226" alt="Activity hub listing pending approvals, a question, a service proposal, and a running job" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-en-light.png">
+</picture>
 </p>
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 **Whale post** (*List*, opt-in)
 
@@ -130,19 +130,19 @@ Turns waiting requests into breaching whales on a calm waterline. Hover to peek 
 click to open the same native review panel in place, and watch it dive once handled.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-en-dark.png">
-    <img width="227" alt="Whale girl breaching with a peek bubble summarizing a pending request" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-en-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-en-dark.png">
+<img width="227" alt="Whale girl breaching with a peek bubble summarizing a pending request" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/whale-post-en-light.png">
+</picture>
 </p>
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 **Workspace files** · [`dsh-preview-file-navigation`](https://github.com/miorin-chan/dsh-preview-file-navigation) (*Workspace*)
 
@@ -151,14 +151,14 @@ Click the header to cycle **current-turn → all files → collapsed**: hollow d
 filled dots mark edits, and search filters paths on the fly.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-dark.png">
-    <img width="224" alt="Workspace files panel showing files read and edited during the current turn" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-dark.png">
+<img width="224" alt="Workspace files panel showing files read and edited during the current turn" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-light.png">
+</picture>
 </p>
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 **Model presets** · [`dsh-model-presets`](https://github.com/miorin-chan/dsh-model-presets) (*Session*)
 
@@ -166,19 +166,19 @@ Save a model, provider, and reasoning effort together, then switch between prese
 or drag a three-step preset slider directly in the model menu.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-dark.png">
-    <img width="218" alt="Model menu showing a three-step preset slider" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-light.png">
-  </picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-dark.png">
+<img width="218" alt="Model menu showing a three-step preset slider" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-light.png">
+</picture>
 </p>
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
+<tr>
+<td width="50%" valign="top">
 
 **Local voice input & dictation refinement** (*Voice*)
 
@@ -186,8 +186,8 @@ Transcribe with **Qwen3-ASR** locally on the DSH host through the native microph
 (MLX on Apple Silicon Macs, sherpa-onnx on CPU elsewhere, with no recording upload), then clean up
 drafts with an editable glossary, rules, and optional Qwen refinement.
 
-    </td>
-    <td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 **Translation, rewind, history, and more** (*Session* & *Visual*)
 
@@ -195,8 +195,8 @@ Translate messages in place, rewind a message into the composer, restore earlier
 switch Agent presets while idle, choose per-event sounds, mention earlier sessions, and customize
 the sidebar or peak/off-peak clock from the bundles below.
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 ## All Nine Atlas Bundles
