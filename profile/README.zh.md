@@ -4,7 +4,7 @@
 
 *Compression is Comprehension.*
 
-面向 **DeepSeek Harness** 的模块化体验改良计划 — 九个 Atlas 主题包、一个管理入口、零宿主侵入。
+面向 **DeepSeek Harness** 的模块化体验改良计划 — 独立插件、一个管理入口、零宿主侵入。
 
 [English](https://github.com/miorin-chan) · **简体中文**
 
@@ -12,11 +12,11 @@
 
 ## 快速开始
 
-需要 DeepSeek Harness `0.3.0-rc.4`（`<0.3.1-0`）。在 **插件 → 添加插件** 输入 `@miorin/dsh-atlas-atlas`，随后在列表内按需启停各主题包与子功能：
+需要 DeepSeek Harness `0.3.0-rc.4`（`<0.3.1-0`）。在 **插件 → 添加插件** 输入 [`@miorin/dsh-atlas-atlas`](https://github.com/miorin-chan/dsh-atlas-atlas)，按九个主题逐项启停独立插件（配合 [`@miorin/dsh-atlas-profile`](https://github.com/miorin-chan/dsh-atlas-profile) 提供 **设置 → 模块化改良计划** 场景页），也可单独安装任意 `@miorin/dsh-*` 插件：
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-dark.png">
-  <img width="798" alt="模块模块化改良计划总控页面，展示全部九个主题包并展开工作区模块化改良计划" src="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-light.png">
+  <img width="798" alt="模块模块化改良计划总控页面，按九个主题展示独立插件并展开工作区主题" src="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-light.png">
 </picture>
 
 ## 工作台
@@ -155,26 +155,25 @@
 </tr>
 </table>
 
-## 九个 Atlas 主题包
+## 九个 Atlas 主题
 
-每个子功能也支持按 `@miorin/dsh-*` 单独安装（切换为聚合包前请先停用单装副本）。
+每项功能均以独立 `@miorin/dsh-*` 插件发布。通过 [`@miorin/dsh-atlas-atlas`](https://github.com/miorin-chan/dsh-atlas-atlas) 与 [`@miorin/dsh-atlas-profile`](https://github.com/miorin-chan/dsh-atlas-profile) 按九个主题与场景统一管理，也可按需单装任意插件。
 
-| 主题包 | 核心功能 | 包名 |
-| --- | --- | --- |
-| [**工作区**](https://github.com/miorin-chan/dsh-atlas-workspace) | 工作区切换、本轮文件树、标题标签、默认预设、归档留原处 | `@miorin/dsh-atlas-workspace` |
-| [**会话**](https://github.com/miorin-chan/dsh-atlas-session) | 下一步建议、私人结语、预设滑块、提示音、回退、翻译 | `@miorin/dsh-atlas-session` |
-| [**列表**](https://github.com/miorin-chan/dsh-atlas-list) | 列表视图、草稿、关注会话、中控台、浮鲸传信 | `@miorin/dsh-atlas-list` |
-| [**脉络**](https://github.com/miorin-chan/dsh-atlas-continuity) | 版本工作台、边记部、默认关闭的共鸣画布 | `@miorin/dsh-atlas-continuity` |
-| [**外观**](https://github.com/miorin-chan/dsh-atlas-visual) | Claude 风格皮肤、侧栏微调、峰谷时钟、简洁右键菜单 | `@miorin/dsh-atlas-visual` |
-| [**插件**](https://github.com/miorin-chan/dsh-atlas-plugin) | 快捷键、页签排序、插件搜索、本地重载、更新安全审计 | `@miorin/dsh-atlas-plugin` |
-| [**移动端**](https://github.com/miorin-chan/dsh-atlas-mobile) | 左缘滑返、iOS 顶部留白、点按聚焦输入框 | `@miorin/dsh-atlas-mobile` |
-| [**运行时**](https://github.com/miorin-chan/dsh-atlas-runtime) | 默认关闭的外部服务宿主与 ACP 编程智能体 | `@miorin/dsh-atlas-runtime` |
-| [**语音**](https://github.com/miorin-chan/dsh-atlas-voice) | 本地 Qwen3-ASR 听写（默认关闭）与口述整理 | `@miorin/dsh-atlas-voice` |
+| 主题 | 核心功能 |
+| --- | --- |
+| **工作区** | [`dsh-workspace-switcher`](https://github.com/miorin-chan/dsh-workspace-switcher)、[`dsh-preview-file-navigation`](https://github.com/miorin-chan/dsh-preview-file-navigation)、标题标签、默认预设、归档留原处 |
+| **会话** | [`dsh-next-actions`](https://github.com/miorin-chan/dsh-next-actions)、[`dsh-session-caesura`](https://github.com/miorin-chan/dsh-session-caesura)、[`dsh-model-presets`](https://github.com/miorin-chan/dsh-model-presets)、提示音、回退、翻译 |
+| **列表** | [`dsh-session-list-toggle`](https://github.com/miorin-chan/dsh-session-list-toggle)、[`dsh-session-draft`](https://github.com/miorin-chan/dsh-session-draft)、[`dsh-watched-sessions`](https://github.com/miorin-chan/dsh-watched-sessions)、中控台、浮鲸传信（按需开启） |
+| **脉络** | [`dsh-repo-atelier`](https://github.com/miorin-chan/dsh-repo-atelier)、[`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note)、默认关闭的 [`dsh-resonance`](https://github.com/miorin-chan/dsh-resonance) 共鸣画布 |
+| **外观** | [`dsh-claudelike-ui`](https://github.com/miorin-chan/dsh-claudelike-ui)、侧栏微调、[`dsh-peak-clock`](https://github.com/miorin-chan/dsh-peak-clock)、简洁右键菜单 |
+| **插件** | [`dsh-plugin-search`](https://github.com/miorin-chan/dsh-plugin-search)、[`dsh-plugin-tab-order`](https://github.com/miorin-chan/dsh-plugin-tab-order)、快捷键、本地重载、更新安全审计 |
+| **移动端** | [`dsh-swipe-back`](https://github.com/miorin-chan/dsh-swipe-back)、iOS 顶部留白、点按聚焦输入框 |
+| **运行时** | 默认关闭的 [`dsh-byo-service-hosts`](https://github.com/miorin-chan/dsh-byo-service-hosts) 与 [`dsh-acp-agents`](https://github.com/miorin-chan/dsh-acp-agents) |
+| **语音** | 本地 [`dsh-qwen3-asr`](https://github.com/miorin-chan/dsh-qwen3-asr) 听写（默认关闭）、[`dsh-dictation-refine`](https://github.com/miorin-chan/dsh-dictation-refine)、草稿术语校对 |
 
 ---
 
 **开发 DSH 插件？** MIT 开源基础组件：
-[`dsh-aggregate`](https://github.com/miorin-chan/dsh-aggregate) ·
 [`dsh-plugin-knobs-ui`](https://github.com/miorin-chan/dsh-plugin-knobs-ui) ·
 `dsh-interaction-ui` ·
 [`dsh-voice-dictation`](https://github.com/miorin-chan/dsh-voice-dictation) ·
