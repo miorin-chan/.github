@@ -1,8 +1,8 @@
 <div align="center">
 
-# Project Miorin
+# Project: Miorin
 
-*Compression is Comprehension.*
+*Modular, Incremental, Accumulative.*
 
 Modular upgrades for **DeepSeek Harness** — standalone plugins, one manager, zero host patches.
 
