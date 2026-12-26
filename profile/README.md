@@ -2,7 +2,7 @@
 
 # Project: Miorin
 
-*Modular, Incremental, Accumulative.*
+*Modular, Incremental, Accumulative*
 
 Modular upgrades for **DeepSeek Harness** — standalone plugins, one manager, zero host patches.
 
