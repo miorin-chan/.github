@@ -4,7 +4,7 @@
 
 *Modular, Incremental, Accumulative*
 
-Modular upgrades for **DeepSeek Harness** — standalone plugins, one manager, zero host patches.
+Find and configure standalone **DeepSeek Harness** plugins with [DSH Atlas](https://github.com/miorin-chan/dsh-atlas).
 
 **English** · [简体中文](https://github.com/miorin-chan/.github/blob/main/profile/README.zh.md)
 
@@ -12,11 +12,20 @@ Modular upgrades for **DeepSeek Harness** — standalone plugins, one manager, z
 
 ## Get Started
 
-Requires DeepSeek Harness `0.3.0-rc.4` (`<0.3.1-0`). Add [`@miorin/dsh-atlas-atlas`](https://github.com/miorin-chan/dsh-atlas-atlas) in **Plugins → Add plugin** to toggle standalone plugins across all nine topics (alongside **Settings → Atlas** via [`@miorin/dsh-atlas-profile`](https://github.com/miorin-chan/dsh-atlas-profile)), or install any `@miorin/dsh-*` plugin directly:
+Open **Plugins → Add plugin** and enter [`@miorin/dsh-atlas`](https://www.npmjs.com/package/@miorin/dsh-atlas)
+to install Universe and Profile together.
+
+- Open [**Plugins → Universe**](https://github.com/miorin-chan/dsh-atlas-universe) to find plugins by task
+  or by location on the map. Install the ones you want and check for compatible updates.
+- Open [**Settings → Atlas**](https://github.com/miorin-chan/dsh-atlas-profile) to choose presets,
+  adjust preferences and review changes before applying them.
+
+If you have the old Atlas manager or separate copies of Universe or Profile, uninstall them before switching to Atlas.
+Keep the individual feature plugins you already use.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="798" alt="Atlas Modular Improvement Plan showing all nine topics with Workspace expanded" src="https://raw.githubusercontent.com/miorin-chan/dsh-atlas-atlas/main/docs/assets/screenshots/main-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-en-dark.png">
+  <img width="800" alt="Universe showing a map of DeepSeek Harness, routes such as Find sessions, and plugins to install" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-en-light.png">
 </picture>
 
 ## Workbenches
@@ -157,7 +166,8 @@ In-place translation, rewind, title history, Agent presets, event sounds, sessio
 
 ## Atlas Topics
 
-Every feature ships as a standalone `@miorin/dsh-*` plugin. Manage all nine topics and scenarios from [`@miorin/dsh-atlas-atlas`](https://github.com/miorin-chan/dsh-atlas-atlas) and [`@miorin/dsh-atlas-profile`](https://github.com/miorin-chan/dsh-atlas-profile), or install individual plugins directly.
+The nine topics below group plugins by what they do. The old topic bundles have been retired.
+You can install each feature directly or find it in [DSH Atlas](https://github.com/miorin-chan/dsh-atlas).
 
 | Topic | Highlights |
 | --- | --- |
@@ -166,7 +176,7 @@ Every feature ships as a standalone `@miorin/dsh-*` plugin. Manage all nine topi
 | **List** | [`dsh-session-list-toggle`](https://github.com/miorin-chan/dsh-session-list-toggle), [`dsh-session-draft`](https://github.com/miorin-chan/dsh-session-draft), [`dsh-watched-sessions`](https://github.com/miorin-chan/dsh-watched-sessions), Activity hub, Whale post (opt-in) |
 | **Continuity** | [`dsh-repo-atelier`](https://github.com/miorin-chan/dsh-repo-atelier), [`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note), optional [`dsh-resonance`](https://github.com/miorin-chan/dsh-resonance) canvas |
 | **Visual** | [`dsh-claudelike-ui`](https://github.com/miorin-chan/dsh-claudelike-ui), sidebar tweaks, [`dsh-peak-clock`](https://github.com/miorin-chan/dsh-peak-clock), quiet context menu |
-| **Plugin** | [`dsh-plugin-search`](https://github.com/miorin-chan/dsh-plugin-search), [`dsh-plugin-tab-order`](https://github.com/miorin-chan/dsh-plugin-tab-order), shortcuts, local reload, update security audit |
+| **Plugin** | [`dsh-plugin-search`](https://github.com/miorin-chan/dsh-plugin-search), [`dsh-plugin-tab-order`](https://github.com/miorin-chan/dsh-plugin-tab-order), shortcuts, local plugin filters, update security audit |
 | **Mobile** | [`dsh-swipe-back`](https://github.com/miorin-chan/dsh-swipe-back), iOS top clearance, tap-to-focus composer |
 | **Runtime** | Opt-in [`dsh-byo-service-hosts`](https://github.com/miorin-chan/dsh-byo-service-hosts) and [`dsh-acp-agents`](https://github.com/miorin-chan/dsh-acp-agents) |
 | **Voice** | Local [`dsh-qwen3-asr`](https://github.com/miorin-chan/dsh-qwen3-asr) input (opt-in), [`dsh-dictation-refine`](https://github.com/miorin-chan/dsh-dictation-refine), draft glossary |
