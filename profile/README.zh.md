@@ -27,7 +27,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-dark.png">
-  <img width="800" alt="万物模块化改良计划展示 DSH 地图、任务路线和可安装的插件" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-light.png">
+  <img width="800" alt="万物与配置模块化改良计划并排显示在 DeepSeek Harness 窗口中" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-light.png">
 </picture>
 
 ## 工作区与改动脉络
@@ -38,8 +38,8 @@
 泳道提交图与行内差异，由 [`@miorin/repo-atelier`](https://github.com/miorin-chan/repo-atelier) 驱动。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-dark.png">
-  <img width="800" alt="版本工作台展示 Git 提交拓扑图与行内差异" src="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/repo-atelier-dark.png">
+  <img width="800" alt="DeepSeek Harness 窗口内的版本工作台，展示 Git 提交拓扑图与行内差异" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/repo-atelier-light.png">
 </picture>
 
 ### 工作区文件 · [`dsh-preview-file-navigation`](https://github.com/miorin-chan/dsh-preview-file-navigation)
@@ -51,8 +51,8 @@
 按语言查看代码行数。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-dark.png">
-  <img width="224" alt="左侧栏工作区文件面板显示本轮只读与修改过的文件" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/preview-file-navigation-dark.png">
+  <img width="800" alt="左侧栏工作区文件面板显示本轮只读与修改过的文件，右侧同步打开内置预览" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/preview-file-navigation-light.png">
 </picture>
 
 ## 归档回看与随手记
@@ -65,8 +65,8 @@
 （引用到新对话）把旧会话带入新提问。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-archived-session-viewer/main/docs/assets/screenshots/main-dark.png">
-  <img width="800" alt="在只读视图中打开已归档的对话而无需取消归档" src="https://raw.githubusercontent.com/miorin-chan/dsh-archived-session-viewer/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/archived-session-viewer-dark.png">
+  <img width="800" alt="在只读视图中打开已归档的对话而无需取消归档" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/archived-session-viewer-light.png">
 </picture>
 
 ### 边记部 · [`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note)
@@ -74,8 +74,8 @@
 放在对话旁的轻量工作区便笺，支持附件、工作区与全局视图切换，以及一键填入输入框草稿。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-dark.png">
-  <img width="496" alt="边记部面板展开待续与归档便笺" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/sideby-note-dark.png">
+  <img width="800" alt="DeepSeek Harness 窗口右上角展开的边记部面板与待续、归档便笺" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/sideby-note-light.png">
 </picture>
 
 ## 对话节奏与模型切换
@@ -85,8 +85,8 @@
 每轮回复下方给出两三条具体后续按钮；点击只填入草稿，绝不自动发送。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-zh-dark.svg">
-  <img width="720" alt="对话回复下方的下一步建议按钮" src="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-zh.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/next-actions-dark.png">
+  <img width="800" alt="DeepSeek Harness 对话回复下方的下一步建议按钮" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/next-actions-light.png">
 </picture>
 
 ### 休止符 · [`dsh-session-caesura`](https://github.com/miorin-chan/dsh-session-caesura)
@@ -94,8 +94,8 @@
 回合结束后按住 `⌘` / `Ctrl`，在对话末尾保存一条休止符 `𝄽` 私人结语，不触发新的模型调用。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-dark.png">
-  <img width="630" alt="对话末尾已保存的结语笔记卡片与常驻休止符按钮" src="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/session-caesura-dark.png">
+  <img width="800" alt="DeepSeek Harness 对话末尾已保存的结语笔记卡片与常驻休止符按钮" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/session-caesura-light.png">
 </picture>
 
 ### 模型预设 · [`dsh-model-presets`](https://github.com/miorin-chan/dsh-model-presets)
@@ -103,8 +103,8 @@
 把提供方、模型与思考等级存成预设，在模型菜单里一键切换或拖动三档滑块。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-dark.png">
-  <img width="218" alt="模型菜单中的三档预设滑块" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/model-presets-dark.png">
+  <img width="800" alt="DeepSeek Harness 模型菜单中的三档预设滑块" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/model-presets-light.png">
 </picture>
 
 ## 跨会话待办与本机语音
@@ -112,17 +112,11 @@
 ### 侧栏中控台与浮鲸传信 · [`dsh-activity-hub`](https://github.com/miorin-chan/dsh-activity-hub) · [`dsh-whale-post`](https://github.com/miorin-chan/dsh-whale-post)
 
 **侧栏中控台**把各会话的待审批、待回答、计划审阅、服务启动提案与后台任务收在侧栏一处，原地处理。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-activity-hub/main/docs/assets/screenshots/main-dark.png">
-  <img width="226" alt="侧栏中控台平铺显示待审批、待回答、服务提案与后台任务" src="https://raw.githubusercontent.com/miorin-chan/dsh-activity-hub/main/docs/assets/screenshots/main-light.png">
-</picture>
-
 伴生插件**浮鲸传信**把这些等待请求化作水面探头的大肥鱼：悬停看摘要气泡，轻点原地打开同一套审阅面板。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-whale-post/main/docs/assets/screenshots/main-dark.png">
-  <img width="198" alt="大肥鱼破水探头，悬停气泡显示待处理请求摘要" src="https://raw.githubusercontent.com/miorin-chan/dsh-whale-post/main/docs/assets/screenshots/main-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-whale-post-dark.png">
+  <img width="800" alt="左下侧栏中控台展开待处理列表，浮鲸传信破水探头并显示待回答请求摘要气泡" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-whale-post-light.png">
 </picture>
 
 ### 本机语音输入与口述润色

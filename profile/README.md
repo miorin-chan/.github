@@ -28,7 +28,7 @@ uninstall those first; keep any feature plugins you already use.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-en-dark.png">
-  <img width="800" alt="Universe Modular Improvement Plan showing the DSH map, task routes, and installable plugins" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-en-light.png">
+  <img width="800" alt="Universe and Profile Modular Improvement Plans side by side inside DeepSeek Harness" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/atlas-en-light.png">
 </picture>
 
 ## Workspaces and Changes
@@ -40,8 +40,8 @@ workbench inside the right panel or as a full-width workspace tab, powered by
 [`@miorin/repo-atelier`](https://github.com/miorin-chan/repo-atelier).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="800" alt="Repo Atelier showing a Git commit graph and inline diff" src="https://raw.githubusercontent.com/miorin-chan/dsh-repo-atelier/main/docs/assets/screenshots/main-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/repo-atelier-en-dark.png">
+  <img width="800" alt="Repo Atelier showing a Git commit graph and inline diff inside DeepSeek Harness" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/repo-atelier-en-light.png">
 </picture>
 
 ### Workspace files · [`dsh-preview-file-navigation`](https://github.com/miorin-chan/dsh-preview-file-navigation)
@@ -53,8 +53,8 @@ to render diagrams in chat and files, and [`dsh-iceberg`](https://github.com/mio
 (*Tip of the iceberg*) to inspect code line counts by language.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-dark.png">
-  <img width="224" alt="Workspace files panel showing files read and edited during the current turn" src="https://raw.githubusercontent.com/miorin-chan/dsh-preview-file-navigation/main/docs/assets/screenshots/turn-files-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/preview-file-navigation-en-dark.png">
+  <img width="800" alt="Workspace files panel showing current-turn read and edited files alongside the built-in preview" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/preview-file-navigation-en-light.png">
 </picture>
 
 ## Past Sessions and Side Notes
@@ -68,8 +68,8 @@ To carry conclusions forward, [`dsh-session-distill`](https://github.com/miorin-
 links earlier sessions into a fresh prompt.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-archived-session-viewer/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="800" alt="Archived conversation opened in a read-only view without unarchiving" src="https://raw.githubusercontent.com/miorin-chan/dsh-archived-session-viewer/main/docs/assets/screenshots/main-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/archived-session-viewer-en-dark.png">
+  <img width="800" alt="Archived conversation opened in a read-only view without unarchiving" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/archived-session-viewer-en-light.png">
 </picture>
 
 ### Sideby Note · [`dsh-sideby-note`](https://github.com/miorin-chan/dsh-sideby-note)
@@ -78,8 +78,8 @@ Keep a lightweight workspace notepad beside the conversation with attachments, w
 and one-click insert into the composer draft.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="496" alt="Sideby Note panel with open and archived notes" src="https://raw.githubusercontent.com/miorin-chan/dsh-sideby-note/main/docs/assets/screenshots/main-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/sideby-note-en-dark.png">
+  <img width="800" alt="Sideby Note panel with open and archived notes inside DeepSeek Harness" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/sideby-note-en-light.png">
 </picture>
 
 ## In the Conversation Flow
@@ -90,8 +90,8 @@ Show two or three concrete follow-up buttons below each reply;
 clicking one fills the composer draft and never auto-sends.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-en-dark.svg">
-  <img width="720" alt="Suggested next action buttons below an assistant reply" src="https://raw.githubusercontent.com/miorin-chan/dsh-next-actions/main/assets/screen-card-en.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/next-actions-en-dark.png">
+  <img width="800" alt="Suggested next action buttons below an assistant reply inside DeepSeek Harness" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/next-actions-en-light.png">
 </picture>
 
 ### Caesura · Closing note · [`dsh-session-caesura`](https://github.com/miorin-chan/dsh-session-caesura)
@@ -100,8 +100,8 @@ Hold `⌘` / `Ctrl` after a turn to save a private closing note (`𝄽`) at the 
 without triggering another model call.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="630" alt="Saved closing note card at turn end with the persistent rest button" src="https://raw.githubusercontent.com/miorin-chan/dsh-session-caesura/main/docs/assets/screenshots/main-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/session-caesura-en-dark.png">
+  <img width="800" alt="Saved closing note card at turn end with the persistent rest button inside DeepSeek Harness" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/session-caesura-en-light.png">
 </picture>
 
 ### Model presets · [`dsh-model-presets`](https://github.com/miorin-chan/dsh-model-presets)
@@ -109,8 +109,8 @@ without triggering another model call.
 Save a provider, model, and reasoning effort together and switch in one click or on a three-step preset slider.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="218" alt="Model menu showing a three-step preset slider" src="https://raw.githubusercontent.com/miorin-chan/dsh-model-presets/main/docs/assets/screenshots/main-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/model-presets-en-dark.png">
+  <img width="800" alt="Model menu showing a three-step preset slider inside DeepSeek Harness" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/model-presets-en-light.png">
 </picture>
 
 ## Waiting Requests and Local Voice
@@ -119,18 +119,12 @@ Save a provider, model, and reasoning effort together and switch in one click or
 
 **Activity hub** gathers pending approvals, agent questions, plan reviews, service proposals,
 and background jobs across sessions into one sidebar list for in-place replies.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-activity-hub/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="226" alt="Activity hub listing pending approvals, a question, a service proposal, and a running job" src="https://raw.githubusercontent.com/miorin-chan/dsh-activity-hub/main/docs/assets/screenshots/main-en-light.png">
-</picture>
-
 Its companion **Whale post** turns those waiting requests into breaching whales on a calm waterline,
 with a peek summary on hover and the same in-place review panel on click.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/dsh-whale-post/main/docs/assets/screenshots/main-en-dark.png">
-  <img width="227" alt="Whale girl breaching with a peek bubble summarizing a pending request" src="https://raw.githubusercontent.com/miorin-chan/dsh-whale-post/main/docs/assets/screenshots/main-en-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-whale-post-en-dark.png">
+  <img width="800" alt="Activity hub expanded at bottom-left alongside Whale post breaching with a peek bubble summarizing a pending question" src="https://raw.githubusercontent.com/miorin-chan/.github/main/profile/assets/activity-hub-whale-post-en-light.png">
 </picture>
 
 ### Local voice and dictation polish
