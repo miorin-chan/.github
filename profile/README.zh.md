@@ -122,7 +122,8 @@
 ### 本机语音输入与口述润色
 
 **语音输入（Qwen3-ASR）**（[`dsh-qwen3-asr`](https://github.com/miorin-chan/dsh-qwen3-asr)）在 DSH
-主机本地运行 Qwen3-ASR（Apple Silicon 走 MLX，其他平台走 sherpa-onnx CPU），录音不上传云端；
+主机本地运行 Qwen3-ASR（默认使用内置 `transcribe.cpp`，Windows ARM64 默认走 sherpa-onnx CPU；
+Apple Silicon 可切至 MLX，其他平台可切至 sherpa-onnx CPU），录音不上传云端；
 **桌面输入**（[`dsh-desktop-input`](https://github.com/miorin-chan/dsh-desktop-input)）将听写送入系统级应用，
 **口述润色**（[`dsh-dictation-refine`](https://github.com/miorin-chan/dsh-dictation-refine)）负责整理口述文本，
 **草稿术语校对**（[`dsh-draft-glossary`](https://github.com/miorin-chan/dsh-draft-glossary)）用于校对专业术语。

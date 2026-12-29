@@ -130,8 +130,10 @@ with a peek summary on hover and the same in-place review panel on click.
 ### Local voice and dictation polish
 
 Run **Qwen3-ASR** locally on the DSH host with no audio upload via
-[`dsh-qwen3-asr`](https://github.com/miorin-chan/dsh-qwen3-asr) (*Voice input (Qwen3-ASR)*; MLX on Apple Silicon
-or sherpa-onnx on CPU), send dictated text system-wide with
+[`dsh-qwen3-asr`](https://github.com/miorin-chan/dsh-qwen3-asr) (*Voice input (Qwen3-ASR)*;
+bundled `transcribe.cpp` by default, sherpa-onnx CPU on Windows ARM64,
+with optional MLX on Apple Silicon or sherpa-onnx CPU on other platforms),
+send dictated text system-wide with
 [`dsh-desktop-input`](https://github.com/miorin-chan/dsh-desktop-input) (*Desktop input*),
 clean up transcripts through
 [`dsh-dictation-refine`](https://github.com/miorin-chan/dsh-dictation-refine) (*Dictation refinement*),
