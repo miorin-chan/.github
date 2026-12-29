@@ -93,48 +93,87 @@ jobs:
       - name: Publish to npm
         env:
           INPUT_DIST_TAG: ${{ inputs.dist-tag }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           name="$(node -p "require('./package.json').name")"
           version="$(node -p "require('./package.json').version")"
+          resolve_upstream_latest_train() {
+            local ver
+            ver="$(npm view @deepseek-ai/dsh dist-tags.latest 2>/dev/null || true)"
+            [ -n "$ver" ] || return 0
+            node -e '
+              const v = (process.argv[1] || "").trim();
+              const m = /^(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?$/.exec(v);
+              if (!m) process.exit(0);
+              const major = Number(m[1]), minor = Number(m[2]), patch = Number(m[3]);
+              process.stdout.write(major === 0 ? `dsh-${major}.${minor}.${patch}` : `dsh-${major}.${minor}`);
+            ' "$ver"
+          }
+          oidc_add_dist_tag() {
+            local target_tag="$1"
+            local strict="$2"
+            local oidc_token=""
+            if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+              oidc_token="$(node -e '
+                (async () => {
+                  const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+                  url.searchParams.set("audience", "npm:registry.npmjs.org");
+                  const idRes = await fetch(url, {
+                    headers: {
+                      Accept: "application/json",
+                      Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,
+                    },
+                  });
+                  if (!idRes.ok) process.exit(1);
+                  const { value: idToken } = await idRes.json();
+                  if (!idToken) process.exit(1);
+                  const pkg = JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).name;
+                  const escaped = encodeURIComponent(pkg).replace(/^%40/, "@").replace(/%2F/g, "%2f");
+                  const exRes = await fetch(`https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${escaped}`, {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${idToken}` },
+                  });
+                  if (!exRes.ok) process.exit(1);
+                  const { token } = await exRes.json();
+                  if (!token) process.exit(1);
+                  process.stdout.write(token);
+                })().catch(() => process.exit(1));
+              ' 2>/dev/null || true)"
+            fi
+            if [ -n "$oidc_token" ]; then
+              local npmrc
+              npmrc="$(mktemp)"
+              printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$npmrc"
+              local rc=0
+              NODE_AUTH_TOKEN="$oidc_token" NPM_CONFIG_USERCONFIG="$npmrc" npm dist-tag add "${name}@${version}" "$target_tag" || rc=$?
+              rm -f "$npmrc"
+              if [ "$rc" -ne 0 ]; then
+                if [ "$strict" = "1" ]; then
+                  echo "::error::OIDC token did not permit dist-tag add ${name}@${version} -> ${target_tag}"
+                  exit 1
+                fi
+                echo "::warning::OIDC token did not permit dist-tag add ${name}@${version} -> ${target_tag}; skipping"
+              fi
+            else
+              if [ "$strict" = "1" ]; then
+                echo "::error::No npm OIDC token available for dist-tag add ${name}@${version} -> ${target_tag}"
+                exit 1
+              fi
+              echo "::warning::No npm auth token available for dist-tag add ${name}@${version} -> ${target_tag}; skipping"
+            fi
+          }
+          upstream_latest_train="$(resolve_upstream_latest_train)"
           if npm view "${name}@${version}" version >/dev/null 2>&1; then
             echo "${name}@${version} already exists on npm; skipping publish"
-            if [ -n "$INPUT_DIST_TAG" ] && [ "$INPUT_DIST_TAG" != "latest" ]; then
-              oidc_token=""
-              if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
-                oidc_token="$(node -e '
-                  (async () => {
-                    const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
-                    url.searchParams.set("audience", "npm:registry.npmjs.org");
-                    const idRes = await fetch(url, {
-                      headers: {
-                        Accept: "application/json",
-                        Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,
-                      },
-                    });
-                    if (!idRes.ok) process.exit(1);
-                    const { value: idToken } = await idRes.json();
-                    if (!idToken) process.exit(1);
-                    const pkg = JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).name;
-                    const escaped = encodeURIComponent(pkg).replace(/^%40/, "@").replace(/%2F/g, "%2f");
-                    const exRes = await fetch(`https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${escaped}`, {
-                      method: "POST",
-                      headers: { Authorization: `Bearer ${idToken}` },
-                    });
-                    if (!exRes.ok) process.exit(1);
-                    const { token } = await exRes.json();
-                    if (!token) process.exit(1);
-                    process.stdout.write(token);
-                  })().catch(() => process.exit(1));
-                ' 2>/dev/null || true)"
+            if [ -n "$INPUT_DIST_TAG" ]; then
+              strict=0
+              if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+                strict=1
               fi
-              if [ -n "$oidc_token" ]; then
-                npmrc="$(mktemp)"
-                trap 'rm -f "$npmrc"' EXIT
-                printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$npmrc"
-                NODE_AUTH_TOKEN="$oidc_token" NPM_CONFIG_USERCONFIG="$npmrc" npm dist-tag add "${name}@${version}" "$INPUT_DIST_TAG" || echo "::warning::OIDC token did not permit dist-tag add; skipping"
-              else
-                echo "::warning::No npm auth token available for dist-tag add; skipping"
-              fi
+              oidc_add_dist_tag "$INPUT_DIST_TAG" "$strict"
+            fi
+            if [ -n "$INPUT_DIST_TAG" ] && [ "$INPUT_DIST_TAG" != "latest" ] && [ -n "$upstream_latest_train" ] && [ "$INPUT_DIST_TAG" = "$upstream_latest_train" ] && [[ "$version" != *-* ]]; then
+              oidc_add_dist_tag latest 0
             fi
             exit 0
           fi
@@ -145,6 +184,9 @@ jobs:
             flags+=(--tag next)
           fi
           npm publish "${flags[@]}"
+          if [ -n "$INPUT_DIST_TAG" ] && [ "$INPUT_DIST_TAG" != "latest" ] && [ -n "$upstream_latest_train" ] && [ "$INPUT_DIST_TAG" = "$upstream_latest_train" ] && [[ "$version" != *-* ]]; then
+            oidc_add_dist_tag latest 0
+          fi
 
       - name: Create GitHub Release and attach tarball
         if: ${{ inputs.create-release && startsWith(github.ref, 'refs/tags/v') }}
