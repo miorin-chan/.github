@@ -14,7 +14,7 @@ on:
       check-command:
         description: Verification command run before publishing
         type: string
-        default: npm run check
+        default: pnpm run check
       create-release:
         description: Create a GitHub Release with packed .tgz asset on v* tags
         type: boolean
