@@ -183,7 +183,50 @@ jobs:
           elif [[ "$GITHUB_REF_NAME" == v*-* ]]; then
             flags+=(--tag next)
           fi
-          npm publish "${flags[@]}"
+          if ! npm publish "${flags[@]}"; then
+            if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+              node -e '
+                (async () => {
+                  const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+                  url.searchParams.set("audience", "npm:registry.npmjs.org");
+                  const idRes = await fetch(url, {
+                    headers: {
+                      Accept: "application/json",
+                      Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,
+                    },
+                  });
+                  console.error(`[oidc-diag] github_id_token_status=${idRes.status}`);
+                  if (!idRes.ok) process.exit(0);
+                  const { value: idToken } = await idRes.json();
+                  if (!idToken) process.exit(0);
+                  const payload = JSON.parse(Buffer.from(idToken.split(".")[1], "base64url").toString("utf8"));
+                  console.error("[oidc-diag] jwt_claims=" + JSON.stringify({
+                    iss: payload.iss,
+                    sub: payload.sub,
+                    repository: payload.repository,
+                    repository_id: payload.repository_id,
+                    repository_owner: payload.repository_owner,
+                    repository_owner_id: payload.repository_owner_id,
+                    workflow_ref: payload.workflow_ref,
+                    job_workflow_ref: payload.job_workflow_ref,
+                    ref: payload.ref,
+                    ref_type: payload.ref_type,
+                    environment: payload.environment ?? null,
+                    event_name: payload.event_name,
+                  }));
+                  const pkg = JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).name;
+                  const escaped = encodeURIComponent(pkg);
+                  const exRes = await fetch(`https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${escaped}`, {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${idToken}` },
+                  });
+                  const body = exRes.ok ? "(token-minted-ok)" : await exRes.text();
+                  console.error(`[oidc-diag] npm_exchange_status=${exRes.status} body=${body}`);
+                })().catch(err => console.error("[oidc-diag] probe_error=" + (err && err.message || err)));
+              ' || true
+            fi
+            exit 1
+          fi
           if [ -n "$INPUT_DIST_TAG" ] && [ "$INPUT_DIST_TAG" != "latest" ] && [ -n "$upstream_latest_train" ] && [ "$INPUT_DIST_TAG" = "$upstream_latest_train" ] && [[ "$version" != *-* ]]; then
             oidc_add_dist_tag latest 0
           fi
