@@ -215,7 +215,8 @@ jobs:
                     event_name: payload.event_name,
                   }));
                   const pkg = JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).name;
-                  const escaped = encodeURIComponent(pkg);
+                  const escaped = pkg.replace("/", "%2f");
+                  console.error(`[oidc-diag] probe_package=${pkg} escaped=${escaped}`);
                   const exRes = await fetch(`https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${escaped}`, {
                     method: "POST",
                     headers: { Authorization: `Bearer ${idToken}` },
