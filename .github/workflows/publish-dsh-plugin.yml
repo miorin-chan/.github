@@ -7,10 +7,6 @@ on:
         description: Node.js version to run checks and npm publish
         type: string
         default: '24'
-      package-manager:
-        description: Package manager used to install dependencies (pnpm or npm)
-        type: string
-        default: pnpm
       check-command:
         description: Verification command run before publishing
         type: string
@@ -41,7 +37,6 @@ jobs:
           fetch-depth: 0
 
       - uses: pnpm/action-setup@v6
-        if: ${{ inputs.package-manager == 'pnpm' }}
         with:
           version: '11'
 
@@ -51,15 +46,7 @@ jobs:
           package-manager-cache: false
 
       - name: Install dependencies (pnpm)
-        if: ${{ inputs.package-manager == 'pnpm' }}
         run: pnpm install --frozen-lockfile
-        env:
-          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
-          NPM_CONFIG_REPLACE_REGISTRY_HOST: always
-
-      - name: Install dependencies (npm)
-        if: ${{ inputs.package-manager == 'npm' }}
-        run: npm ci
         env:
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
           NPM_CONFIG_REPLACE_REGISTRY_HOST: always
